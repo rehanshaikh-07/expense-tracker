@@ -1,0 +1,261 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 80%;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+h1 {
+    color: #1e293b;
+    text-align: center;
+    font-size: 28px;
+}
+
+p {
+    color: #64748b;
+    text-align: center;
+    font-size: 15px;
+}
+
+.expense-form {
+    margin-top: 30px;
+}
+
+.expense-form h2 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.expense-form input,
+.expense-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.expense-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.expense-form button:hover {
+    background-color: #1d4ed8;
+}
+
+.expense-list {
+    margin-top: 35px;
+}
+
+.expense-list h2 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.expense-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.total-expense {
+    background-color: #eff6ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.total-expense h2 {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.total-expense p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.expense-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8fafc;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.expense-list li button {
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.expense-list li button:hover {
+    background-color: #dc2626;
+}
+
+/* General improvements */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+}
+
+/* Container improvement */
+
+.container {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Form improvements */
+
+.expense-form input:focus,
+.expense-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Smooth button effect */
+
+button {
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 100%;
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .expense-list li {
+        font-size: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+}
+
+.category-summary {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+}
+
+.category-summary h2 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.category-summary ul {
+    list-style: none;
+    padding: 0;
+}
+
+.category-summary li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#search-expense,
+#filter-month {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#search-expense:focus,
+#filter-month:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#clear-filters-btn {
+    padding: 10px 16px;
+    background-color: #64748b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+#clear-filters-btn:hover {
+    background-color: #475569;
+}
+
+.monthly-summary {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #eff6ff;
+    border-radius: 10px;
+}
+
+.monthly-summary h2 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.monthly-summary ul {
+    list-style: none;
+    padding: 0;
+}
+
+.monthly-summary li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}

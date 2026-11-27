@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Expense Tracker</h1>
+        <p>Manage your daily expenses</p>
+
+        <div class="expense-form">
+
+            <h2>Add New Expense</h2>
+
+            <input type="text" id="expense-name" placeholder="Expense name">
+
+            <input type="number" id="expense-amount" placeholder="Amount">
+
+            <select id="expense-category">
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="date" id="expense-date">
+
+            <button id="add-expense-btn">Add Expense</button>
+
+        </div>
+        <div class="expense-list">
+
+            <h2>Expense History</h2>
+            <input type="text" id="search-expense" placeholder="Search expenses...">
+            <input type="month" id="filter-month">
+            <button id="clear-filters-btn">Clear Filters</button>
+
+            <ul id="expense-list">
+                <!-- Expenses will appear here -->
+            </ul>
+
+        </div>
+        <div class="total-expense">
+
+            <h2>Total Spending</h2>
+
+            <p id="total-amount">₹0</p>
+
+        </div>
+        <div class="category-summary">
+            <h2>Category Summary</h2>
+            <ul id="category-summary">
+            </ul>
+        </div>
+        <div class="monthly-summary">
+            <h2>Monthly Spending Summary</h2>
+            <ul id="monthly-summary"></ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
