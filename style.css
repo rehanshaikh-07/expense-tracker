@@ -259,3 +259,369 @@ button:hover {
     display: flex;
     justify-content: space-between;
 }
+.chart-container {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.chart-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#category-chart {
+    max-height: 350px;
+}
+
+/* ===== PROFESSIONAL DASHBOARD DESIGN ===== */
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 92%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.container > p {
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.expense-form,
+.expense-list,
+.total-expense,
+.category-summary,
+.chart-container,
+.monthly-summary {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.expense-form {
+    background: #f8fafc;
+}
+
+.expense-form input,
+.expense-form select,
+#search-expense,
+#filter-month {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.expense-form button {
+    padding: 14px;
+    font-size: 16px;
+}
+
+.total-expense {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+}
+
+.category-summary,
+.monthly-summary {
+    background: #f8fafc;
+}
+
+.chart-container {
+    max-width: 100%;
+    background: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        margin: 0 auto;
+        padding: 16px;
+        border-radius: 0;
+    }
+
+    .expense-form,
+    .expense-list,
+    .total-expense,
+    .category-summary,
+    .chart-container,
+    .monthly-summary {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}
+
+/* ===== EXPENSE HISTORY IMPROVEMENTS ===== */
+
+.expense-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.expense-list li:hover {
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.expense-list li button {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.expense-list li button:first-of-type {
+    background: #2563eb;
+}
+
+.expense-list li button:first-of-type:hover {
+    background: #1d4ed8;
+}
+
+.expense-list li button:last-of-type {
+    background: #ef4444;
+}
+
+.expense-list li button:last-of-type:hover {
+    background: #dc2626;
+}
+
+#export-btn {
+    padding: 10px 16px;
+    background: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+#export-btn:hover {
+    background: #115e59;
+}
+
+/* ===== DASHBOARD SUMMARY CARDS ===== */
+
+/* Total Spending */
+.total-expense {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border: 1px solid #bfdbfe;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.total-expense h2 {
+    color: #475569;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.total-expense p {
+    color: #2563eb;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Category Summary */
+.category-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.category-summary li {
+    padding: 16px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.category-summary li:hover {
+    transform: translateX(4px);
+    border-color: #93c5fd;
+}
+
+/* Monthly Summary */
+.monthly-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.monthly-summary li {
+    padding: 16px;
+    margin-bottom: 10px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+/* ===== PIE CHART DESIGN ===== */
+
+.chart-container {
+    background: #ffffff;
+    padding: 30px;
+    margin-top: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+    max-width: 100%;
+}
+
+.chart-container h2 {
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#category-chart {
+    max-height: 320px;
+}
+
+@media (max-width: 600px) {
+    .chart-container {
+        padding: 18px;
+    }
+
+    .chart-container h2 {
+        font-size: 19px;
+    }
+
+    #category-chart {
+        max-height: 280px;
+    }
+}
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 96%;
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    .expense-form,
+    .expense-list,
+    .total-expense,
+    .category-summary,
+    .chart-container,
+    .monthly-summary {
+        padding: 18px;
+    }
+
+    .expense-list li {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .expense-list li button {
+        padding: 9px 12px;
+    }
+
+    #category-chart {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        border-radius: 0;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .expense-form h2,
+    .expense-list h2,
+    .category-summary h2,
+    .monthly-summary h2 {
+        font-size: 18px;
+    }
+
+    .expense-list li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .expense-list li button {
+        width: 100%;
+    }
+
+    #clear-filters-btn,
+    #export-btn {
+        margin-bottom: 10px;
+    }
+
+    .total-expense p {
+        font-size: 30px;
+    }
+
+    .chart-container {
+        padding: 14px;
+    }
+}

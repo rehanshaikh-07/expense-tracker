@@ -1,7 +1,7 @@
 console.log("JAVASCRIPT IS WORKING!");
 let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 let editingExpenseId = null;
-
+let categoryChart = null;
 // Get HTML elements
 const nameInput = document.getElementById("expense-name");
 const amountInput = document.getElementById("expense-amount");
@@ -18,6 +18,7 @@ console.log(addButton);
 const searchInput = document.getElementById("search-expense");
 const monthFilter = document.getElementById("filter-month");
 const clearFiltersButton = document.getElementById("clear-filters-btn");
+const exportButton = document.getElementById("export-btn");
 
 // Button click event
 addButton.addEventListener("click", function () {
@@ -69,6 +70,7 @@ addButton.addEventListener("click", function () {
     updateTotal();
     updateCategorySummary();
     updateMonthlySummary();
+    updateCategoryChart();
 
     nameInput.value = "";
     amountInput.value = "";
@@ -136,7 +138,7 @@ function displayExpenses() {
             updateTotal();
             updateCategorySummary();
             updateMonthlySummary();
-
+updateCategoryChart();
         });
 
         // Attach buttons to expense card
@@ -163,6 +165,7 @@ displayExpenses();
 updateTotal();
 updateCategorySummary();
 updateMonthlySummary();
+updateCategoryChart();
 function updateCategorySummary() {
 
     const categoryList = document.getElementById("category-summary");
@@ -193,6 +196,53 @@ function updateCategorySummary() {
 
 }
 
+
+function updateCategoryChart() {
+
+    const categoryTotals = {};
+
+    expenses.forEach(function (expense) {
+
+        if (categoryTotals[expense.category]) {
+            categoryTotals[expense.category] += expense.amount;
+        } else {
+            categoryTotals[expense.category] = expense.amount;
+        }
+
+    });
+
+    const labels = Object.keys(categoryTotals);
+    const values = Object.values(categoryTotals);
+
+    const ctx = document.getElementById("category-chart");
+
+    if (categoryChart !== null) {
+        categoryChart.destroy();
+    }
+
+    categoryChart = new Chart(ctx, {
+
+        type: "pie",
+
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values
+            }]
+        },
+
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+
+    });
+
+}
 
 
 function displayFilteredExpenses(filteredExpenses) {
@@ -253,6 +303,7 @@ function displayFilteredExpenses(filteredExpenses) {
             updateCategorySummary();
             applyFilters();
             updateMonthlySummary();
+            updateCategoryChart();
         });
 
         li.appendChild(editButton);
@@ -340,3 +391,35 @@ function updateMonthlySummary() {
     }
 
 }
+// Export expenses to CSV
+exportButton.addEventListener("click", function () {
+
+    if (expenses.length === 0) {
+        alert("No expenses available to export!");
+        return;
+    }
+
+    let csv = "Name,Amount,Category,Date\n";
+
+    expenses.forEach(function (expense) {
+
+        csv += `"${expense.name}",${expense.amount},"${expense.category}",${expense.date}\n`;
+
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "my-expenses.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+});

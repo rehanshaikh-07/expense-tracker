@@ -43,6 +43,7 @@
             <input type="text" id="search-expense" placeholder="Search expenses...">
             <input type="month" id="filter-month">
             <button id="clear-filters-btn">Clear Filters</button>
+            <button id="export-btn">Export Expenses</button>
 
             <ul id="expense-list">
                 <!-- Expenses will appear here -->
@@ -61,6 +62,10 @@
             <ul id="category-summary">
             </ul>
         </div>
+        <div class="chart-container">
+    <h2>Spending by Category</h2>
+    <canvas id="category-chart"></canvas>
+</div>
         <div class="monthly-summary">
             <h2>Monthly Spending Summary</h2>
             <ul id="monthly-summary"></ul>
@@ -68,7 +73,8 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
 </body>
 
 </html>
